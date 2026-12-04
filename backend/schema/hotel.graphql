@@ -1,0 +1,39 @@
+type Room {
+    _id: ID!
+    type: String
+    price: Float
+    capacity: Int
+}
+
+type Hotel {
+    _id: ID!
+    name: String
+    address: String
+    rooms: [Room]
+}
+
+type Booking {
+    _id: ID!
+    hotelId: ID
+    roomId: ID
+    checkIn: String
+    checkOut: String
+    status: String
+    totalPrice: Float
+}
+
+input BookingInput {
+    hotelId: ID!
+    roomId: ID!
+    checkIn: String!
+    checkOut: String!
+}
+
+type Query {
+    hotels(city: String): [Hotel]
+    bookings: [Booking]
+}
+
+type Mutation {
+    createBooking(input: BookingInput!): Booking
+}
