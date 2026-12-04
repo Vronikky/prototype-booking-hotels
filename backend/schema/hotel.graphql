@@ -8,6 +8,8 @@ type Room {
 type Hotel {
     _id: ID!
     name: String
+    type: String
+    city: String
     address: String
     rooms: [Room]
 }
@@ -29,6 +31,11 @@ input BookingInput {
     checkOut: String!
 }
 
+input UpdateBookingInput {
+    checkIn: String!
+    checkOut: String!
+}
+
 type Query {
     hotels(city: String): [Hotel]
     bookings: [Booking]
@@ -36,4 +43,6 @@ type Query {
 
 type Mutation {
     createBooking(input: BookingInput!): Booking
+    cancelBooking(id: ID!): Booking
+    updateBooking(id: ID!, input: UpdateBookingInput!): Booking
 }
