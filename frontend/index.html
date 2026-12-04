@@ -1,25 +1,24 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Hotel Booking MVP</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Hotel Booking MVP</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <h1>Бронирование отелей</h1>
-
 <section class="search">
-<input id="city" placeholder="Город" value="Moscow">
-<input id="checkIn" type="date">
-<input id="checkOut" type="date">
-<button onclick="searchHotels()">Найти</button>
+    <input id="city" placeholder="Город" value="Moscow">
+    <input id="checkIn" type="date">
+    <input id="checkOut" type="date">
+    <button onclick="searchHotels()">Найти</button>
 </section>
 
 <section id="results"></section>
 
 <section>
-<h2>Мои бронирования</h2>
-<div id="bookingList"></div>
+    <h2>Мои бронирования</h2>
+    <div id="bookingList"></div>
 </section>
 
 <script src="queries.js"></script>
