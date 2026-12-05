@@ -1,0 +1,31 @@
+body {
+    font-family: sans-serif;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.search input, .search button {
+    padding: 8px;
+    font-size: 14px;
+}
+.hotel {
+    border: 1px solid #ccc;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+.room{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-top: 1px dashed #eee;
+}
+.booking {
+    padding: 6px;
+    border-bottom: 1px solid #eee;
+}
+button {
+    cursor: pointer;
+    padding: 4px 12px;
+}
