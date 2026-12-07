@@ -1,0 +1,12 @@
+node_modules/
+nmp-debug.log*
+
+mongo-data/
+
+.idea/
+.vscode/
+
+.DS_Store
+Thumbs.db
+
+.evn

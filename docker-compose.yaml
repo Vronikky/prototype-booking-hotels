@@ -8,17 +8,17 @@ services:
     build:
       ./backend
     ports:
-      ["4000:4000"]
+      - "4000:4000"
     environment:
-      -MONGO_URL=mongodb://mongo27017/hotel_mvp
+      MONGO_URL: mongodb://mongo:27017/hotel_mvp
     depends_on:
-      [mongo]
+      - mongo
   frontend:
     build:
       ./frontend
     ports:
-      ["3000:80"]
+      - "3000:80"
     depends_on:
-      [app]
+      - app
 volumes:
   mongo-data:
