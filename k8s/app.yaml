@@ -14,7 +14,6 @@ spec:
           ports: [{containerPort: 4000}]
           env:
             - {name: MONGO_URL, value: "mongodb://mongo:27017/hotel-mvp"}
-
 ---
 apiVersion: v1
 kind: Service
