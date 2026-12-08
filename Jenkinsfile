@@ -9,7 +9,7 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        checkout smn
+        checkout scm
       }
     }
 
@@ -28,7 +28,7 @@ pipeline {
         echo 'Публикация образов на Docker Hub...'
         // Важно: имена переменных должны состоять только из букв, цифр и подчеркиваний
         withCredentials([usernamePassword(credentialsId: 'docker-hub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-          sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+          sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
           sh "docker push ${DOCKER_HUB_USER}/hotel-service:${IMAGE_TAG}"
           sh "docker push ${DOCKER_HUB_USER}/booking-service:${IMAGE_TAG}"
           sh "docker push ${DOCKER_HUB_USER}/api-gateway:${IMAGE_TAG}"
