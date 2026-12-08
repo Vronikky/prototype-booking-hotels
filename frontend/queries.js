@@ -8,20 +8,15 @@ const QUERIES = {
             rooms {_id type price capacity}
         }
     }`,
-
     BOOKINGS: `{ 
-        bookings {status checkIn checkOut totalPrice} 
+        bookings {_id status checkIn checkOut totalPrice} 
     }`,
-
     CREATE_BOOKING: `mutation($input: BookingInput!) {
-        createBooking(input: $input)
-        {status totalPrice}
+        createBooking(input: $input) {status totalPrice}
     }`,
-
     CANCEL_BOOKING: `mutation($id: ID!) {
         cancelBooking(id: $id) {_id, status}
     }`,
-
     UPDATE_BOOKING: `mutation($id: ID!, $input: UpdateBookingInput!) {
         updateBooking(id: $id, input: $input) {
             _id checkIn checkOut status totalPrice
