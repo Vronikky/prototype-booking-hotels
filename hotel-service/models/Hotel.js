@@ -9,6 +9,7 @@ const roomSchema = new mongoose.Schema({
 
 const hotelSchema = new mongoose.Schema({
     name: String,
+    type: String,
     city: String,
     address: String,
     rooms: [roomSchema]
