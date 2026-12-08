@@ -14,35 +14,6 @@ type Hotel {
     rooms: [Room]
 }
 
-type Booking {
-    _id: ID!
-    hotelId: ID
-    roomId: ID
-    checkIn: String
-    checkOut: String
-    status: String
-    totalPrice: Float
-}
-
-input BookingInput {
-    hotelId: ID!
-    roomId: ID!
-    checkIn: String!
-    checkOut: String!
-}
-
-input UpdateBookingInput {
-    checkIn: String!
-    checkOut: String!
-}
-
 type Query {
     hotels(city: String): [Hotel]
-    bookings: [Booking]
-}
-
-type Mutation {
-    createBooking(input: BookingInput!): Booking
-    cancelBooking(id: ID!): Booking
-    updateBooking(id: ID!, input: UpdateBookingInput!): Booking
 }
