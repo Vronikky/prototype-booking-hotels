@@ -40,7 +40,7 @@ pipeline {
     stage('Deploy to Kubernetes') {
       steps {
         echo 'Обновление приложения в K8s...'
-        // Обновляем образы в деплойментах на новые
+        sh 'export PATH=$PATH:/var/jenkins_home/.local/bin'
         sh "kubectl set image deployment/hotel-service hotel-service=$DOCKER_HUB_USER/hotel-service:$IMAGE_TAG"
         sh "kubectl set image deployment/booking-service booking-service=$DOCKER_HUB_USER/booking-service:$IMAGE_TAG"
         sh "kubectl set image deployment/api-gateway api-gateway=$DOCKER_HUB_USER/api-gateway:$IMAGE_TAG"
