@@ -2,23 +2,47 @@ version: '3.8'
 services:
   mongo:
     image: mongo:6
+    ports:
+      - "27017:27017"
     volumes:
-      [mongo-data:/data/db]
-  app:
-    build:
-      ./backend
+      - mongo-data:/data/db
+
+  hotel-service:
+    build: ./hotel-service
+    ports:
+      - "4001:4001"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/hotel_db
+    depends_on:
+      - mongo
+
+  booking-service:
+    build: ./booking-service
+    ports:
+      - "4002:4002"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/booking_db
+      - HOTEL_SERVICE_URL=http://hotel-service:4001
+    depends_on:
+      - mongo
+      - hotel-service
+
+  api-gateway:
+    build: ./api-gateway
     ports:
       - "4000:4000"
     environment:
-      MONGO_URL: mongodb://mongo:27017/hotel_mvp
+      - HOTEL_SERVICE_URL=http://hotel-service:4001/graphql
+      - BOOKING_SERVICE_URL=http://booking-service:4002/graphql
     depends_on:
-      - mongo
+      - hotel-service
+      - booking-service
+
   frontend:
-    build:
-      ./frontend
+    build: ./frontend
     ports:
       - "3000:80"
     depends_on:
-      - app
+      - api-gateway
 volumes:
   mongo-data:
