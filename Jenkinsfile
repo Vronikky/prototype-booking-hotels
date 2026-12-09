@@ -40,10 +40,11 @@ pipeline {
     stage('Deploy to Kubernetes') {
       steps {
         echo 'Обновление приложения в K8s...'
-        sh "kubectl set image deployment/hotel-service hotel-service=${DOCKER_HUB_USER}/hotel-service:${IMAGE_TAG}"
-        sh "kubectl set image deployment/booking-service booking-service=${DOCKER_HUB_USER}/booking-service:${IMAGE_TAG}"
-        sh "kubectl set image deployment/api-gateway api-gateway=${DOCKER_HUB_USER}/api-gateway:${IMAGE_TAG}"
-        sh "kubectl set image deployment/frontend frontend=${DOCKER_HUB_USER}/frontend:${IMAGE_TAG}"
+        sh "sed -i 's|image: .*|image: ${DOCKER_HUB_USER}/hotel-service:${IMAGE_TAG}|g' k8s/hotel-service.yaml"
+        sh "sed -i 's|image: .*|image: ${DOCKER_HUB_USER}/booking-service:${IMAGE_TAG}|g' k8s/booking-service.yaml"
+        sh "sed -i 's|image: .*|image: ${DOCKER_HUB_USER}/api-gateway:${IMAGE_TAG}|g' k8s/api-gateway.yaml"
+        sh "sed -i 's|image: .*|image: ${DOCKER_HUB_USER}/frontend:${IMAGE_TAG}|g' k8s/frontend.yaml"
+        sh "kubectl --insecure-skip-tls-verify apply -f k8s/"
       }
     }
   }
